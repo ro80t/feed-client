@@ -1,4 +1,5 @@
 import { expect, test } from "vitest";
+
 import { parseRdf, parseRss } from "./rss";
 import { expected, rss, rdf } from "./test-helper";
 

@@ -33,7 +33,7 @@
     "build": "tsdown",
     "test": "vitest run",
     "lint": "oxfmt --check && oxlint",
-    "fmt": "oxfmt",
+    "format": "oxfmt",
     "typecheck": "tsc --noEmit",
     "version": "changeset version",
     "prepublishOnly": "bun run build"

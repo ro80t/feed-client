@@ -122,7 +122,7 @@ try {
 bun install
 bun run test       # vitest
 bun run lint       # oxlint
-bun run fmt        # oxfmt
+bun run format     # oxfmt
 bun run typecheck  # tsc
 bun run build      # tsdown → dist/
 ```
