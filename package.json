@@ -2,6 +2,7 @@
   "name": "feed-client",
   "version": "0.0.0",
   "description": "Fetch and parse JSON Feed, Atom and RSS into one normalized shape.",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ro80t/feed-client.git"
