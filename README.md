@@ -6,7 +6,13 @@ A client that fetches and parses JSON Feed, Atom, and RSS (2.0, 0.9x, 1.0), norm
 
 ```bash
 bun add feed-client
+npm install feed-client
+pnpm add feed-client
+yarn add feed-client
+deno add npm:feed-client
 ```
+
+Works anywhere `fetch` is available (Node.js 18+, Bun, Deno, browsers).
 
 ## Usage
 
