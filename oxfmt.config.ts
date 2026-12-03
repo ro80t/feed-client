@@ -8,5 +8,5 @@ export default {
   singleQuote: false,
   trailingComma: "all",
   sortImports: true,
-  ignorePatterns: ["dist/**"],
+  ignorePatterns: ["dist/**", ".claude/**", "skills-lock.json"],
 } satisfies OxfmtConfig;
