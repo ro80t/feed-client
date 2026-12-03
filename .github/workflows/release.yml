@@ -1,0 +1,69 @@
+name: Release
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
+jobs:
+  # On main, changesets/action either opens/updates the "Version Packages" PR (pending
+  # changesets) or, once that PR is merged, runs `changeset publish` (npm + git tag + GitHub
+  # Release). On a PR, publishing is only dry-run.
+  release:
+    name: Changesets
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      id-token: write
+
+    steps:
+      # Tags are needed so `changeset git-tag` skips versions that are already tagged.
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-tags: true
+
+      - name: Checkout nodejs
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24.22.3"
+          registry-url: "https://registry.npmjs.org"
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: "1.4.4"
+
+      # npm >= 11.5 for trusted publishing (OIDC) -- no NPM_TOKEN secret exists.
+      - name: Update NPM
+        run: npm i -g npm@11.18.0
+
+      - name: Install Deps
+        run: bun ci
+
+      - name: Build
+        run: bun run build
+
+      # changeset version (CLI v3) exits 1 when there are no unreleased changesets -- normal
+      # for a PR that doesn't add one.
+      - name: Check versioning
+        if: github.event_name == 'pull_request'
+        run: npx changeset version || true
+
+      # `npm pack`, not `npm publish --dry-run`: the latter rejects an already-published version.
+      - name: Dry-run npm
+        if: github.event_name == 'pull_request'
+        run: npm pack --dry-run
+
+      # `changeset publish` skips versions already on npm, publishes the rest via trusted
+      # publishing (OIDC, provenance included), and the action pushes tags and creates Releases.
+      - name: Version PR or publish to npm
+        if: github.event_name == 'push'
+        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        with:
+          version-script: bun run version
+          publish-script: npx changeset publish
+          create-github-releases: true

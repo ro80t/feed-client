@@ -1,27 +1,41 @@
 {
   "name": "feed-client",
   "version": "0.0.0",
+  "description": "Fetch and parse JSON Feed, Atom and RSS into one normalized shape.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ro80t/feed-client.git"
+  },
   "files": [
     "dist"
   ],
   "type": "module",
   "exports": {
-    ".": "./dist/index.mjs",
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    },
     "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
   },
   "scripts": {
     "build": "tsdown",
     "test": "vitest run",
-    "lint": "oxlint",
+    "lint": "oxfmt --check && oxlint",
     "fmt": "oxfmt",
-    "fmt:check": "oxfmt --check",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "version": "changeset version",
+    "prepublishOnly": "bun run build"
   },
   "dependencies": {
     "fast-xml-parser": "^5.12.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@changesets/cli": "3.0.3",
     "@types/bun": "latest",
     "oxfmt": "^0.81.0",
     "oxlint": "^1.96.0",
