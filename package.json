@@ -46,7 +46,7 @@
   "devDependencies": {
     "@changesets/cli": "3.1.0",
     "@types/bun": "latest",
-    "oxfmt": "^0.81.0",
+    "oxfmt": "^0.82.0",
     "oxlint": "^1.96.0",
     "skills": "^1.10.0",
     "tsdown": "^0.23.8",
